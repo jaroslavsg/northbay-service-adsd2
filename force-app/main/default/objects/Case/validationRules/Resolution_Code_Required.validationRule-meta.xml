@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resolution_Code_Required</fullName>
+    <active>true</active>
+    <description>A case can't be closed without a Resolution Code.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Status, "Closed"),
+    ISBLANK(TEXT(Resolution_Code__c))
+)</errorConditionFormula>
+    <errorDisplayField>Resolution_Code__c</errorDisplayField>
+    <errorMessage>Select a Resolution Code before closing the case.</errorMessage>
+</ValidationRule>

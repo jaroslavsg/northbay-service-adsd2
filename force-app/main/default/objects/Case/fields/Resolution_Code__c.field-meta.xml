@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resolution_Code__c</fullName>
+    <description>How the case was resolved. Required when the case is closed.</description>
+    <label>Resolution Code</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Answered</fullName>
+                <default>false</default>
+                <label>Answered</label>
+            </value>
+            <value>
+                <fullName>Replacement Sent</fullName>
+                <default>false</default>
+                <label>Replacement Sent</label>
+            </value>
+            <value>
+                <fullName>Refund Issued</fullName>
+                <default>false</default>
+                <label>Refund Issued</label>
+            </value>
+            <value>
+                <fullName>Workaround Provided</fullName>
+                <default>false</default>
+                <label>Workaround Provided</label>
+            </value>
+            <value>
+                <fullName>Duplicate</fullName>
+                <default>false</default>
+                <label>Duplicate</label>
+            </value>
+            <value>
+                <fullName>No Response</fullName>
+                <default>false</default>
+                <label>No Response</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

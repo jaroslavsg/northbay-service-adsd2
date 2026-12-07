@@ -1,0 +1,8 @@
+Dear {!Contact.FirstName},
+
+Thank you for contacting Northbay Customer Service.
+
+Your case {!Case.CaseNumber} "{!Case.Subject}" has now been closed. If you need any further help with this request, simply reply to this email and we will be happy to assist.
+
+Kind regards,
+Northbay Customer Service

@@ -1,0 +1,3 @@
+Alias,FirstName,LastName,Role,KnowledgeUser,ServiceCloudUser
+agent1,Mia,Turner,agent,false,true
+lead,Daniel,Brooks,lead,true,false
