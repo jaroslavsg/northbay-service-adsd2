@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DataCategoryGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <dataCategory>
+        <name>All</name>
+        <label>All Support Topics</label>
+        <dataCategory>
+            <name>Order_Delivery</name>
+            <label>Order &amp; Delivery</label>
+        </dataCategory>
+        <dataCategory>
+            <name>Billing_Payment</name>
+            <label>Billing &amp; Payment</label>
+        </dataCategory>
+        <dataCategory>
+            <name>Product_Issue</name>
+            <label>Product Issue</label>
+        </dataCategory>
+        <dataCategory>
+            <name>Account_Access</name>
+            <label>Account &amp; Access</label>
+        </dataCategory>
+        <dataCategory>
+            <name>Complaint</name>
+            <label>Complaint</label>
+        </dataCategory>
+        <dataCategory>
+            <name>Other</name>
+            <label>Other</label>
+        </dataCategory>
+    </dataCategory>
+    <description>Topics of customer requests. One category for each AI case category, so articles can be matched to cases.</description>
+    <label>Support Topics</label>
+    <objectUsage>
+        <object>KnowledgeArticleVersion</object>
+    </objectUsage>
+</DataCategoryGroup>

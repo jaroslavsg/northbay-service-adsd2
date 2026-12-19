@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Lets the guided case closing wizard create a draft Knowledge article. Part of Knowledge_Author.</description>
+    <isLicensed>false</isLicensed>
+    <label>Create Knowledge Drafts</label>
+</CustomPermission>
