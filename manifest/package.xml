@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <types>
+        <members>CaseCustomerLinkerTest</members>
         <members>CaseTriggerHandler</members>
         <members>CaseTriggerHandlerTest</members>
         <members>KnowledgePermissionSetsTest</members>
@@ -16,6 +17,7 @@
     </types>
     <types>
         <members>Account.Customer_Number__c</members>
+        <members>Case.Customer_Match_Status__c</members>
         <members>Case.First_Response_Due__c</members>
         <members>Case.Legacy_Case_Number__c</members>
         <members>Case.Resolution_Code__c</members>
@@ -46,6 +48,7 @@
         <name>FlexiPage</name>
     </types>
     <types>
+        <members>Case_BeforeSave_LinkCustomer</members>
         <members>Case_Set_VIP_Priority</members>
         <name>Flow</name>
     </types>
@@ -60,6 +63,7 @@
         <members>Knowledge_Publisher</members>
         <members>Knowledge_Reader</members>
         <members>Service_Agent</members>
+        <members>Service_Desk_Agent</members>
         <name>PermissionSet</name>
     </types>
     <types>
