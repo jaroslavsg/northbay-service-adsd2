@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <name>Set_Matched_Already_Linked</name>
+        <label>Set Matched (Already Linked)</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Customer_Match_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Matched</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Not_Found_No_Email</name>
+        <label>Set Not Found (No Email)</label>
+        <locationX>314</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Customer_Match_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Not found</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Not_Found</name>
+        <label>Set Not Found</label>
+        <locationX>314</locationX>
+        <locationY>719</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Customer_Match_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Not found</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Multiple_Matches</name>
+        <label>Set Multiple Matches</label>
+        <locationX>578</locationX>
+        <locationY>935</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Customer_Match_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Multiple matches</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Matched_And_Link</name>
+        <label>Set Matched And Link Customer</label>
+        <locationX>842</locationX>
+        <locationY>935</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.AccountId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>recFirstMatch.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.ContactId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>recFirstMatch.PersonContactId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Customer_Match_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Matched</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Skip_Linking_After_Error</name>
+        <label>Skip Linking After Error</label>
+        <locationX>1106</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>varLinkingFailed</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Is_Already_Linked</name>
+        <label>Already Linked?</label>
+        <locationX>182</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Has_Email</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not linked</defaultConnectorLabel>
+        <description>A case that already has an Account (set by an agent or by standard matching) is never changed.</description>
+        <rules>
+            <name>Account_Is_Set</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.AccountId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Matched_Already_Linked</targetReference>
+            </connector>
+            <label>Account is set</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Has_Email</name>
+        <label>Has Email?</label>
+        <locationX>446</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>Get_First_Match</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Has email</defaultConnectorLabel>
+        <description>Without an email address there is nothing to match on.</description>
+        <rules>
+            <name>Email_Is_Blank</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>fxEmailIsBlank</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Not_Found_No_Email</targetReference>
+            </connector>
+            <label>Email is blank</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Was_A_Match_Found</name>
+        <label>Match Found?</label>
+        <locationX>578</locationX>
+        <locationY>611</locationY>
+        <defaultConnector>
+            <targetReference>Get_Other_Match</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Found one</defaultConnectorLabel>
+        <rules>
+            <name>No_Person_Account</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>recFirstMatch.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Not_Found</targetReference>
+            </connector>
+            <label>No Person Account has this email</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Match_Unique</name>
+        <label>Match Unique?</label>
+        <locationX>710</locationX>
+        <locationY>827</locationY>
+        <defaultConnector>
+            <targetReference>Set_Matched_And_Link</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Only one</defaultConnectorLabel>
+        <rules>
+            <name>Another_Person_Account</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>recOtherMatch.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Multiple_Matches</targetReference>
+            </connector>
+            <label>A second Person Account has this email</label>
+        </rules>
+    </decisions>
+    <description>Links a new email or web form case to the one Person Account that has the case's email address, and sets Customer Match Status (Matched, Not found, Multiple matches). Creates no accounts. Runs at trigger order 100, before Case - Set VIP Priority (which has no order), so the VIP rule sees the linked account. If a lookup fails, the case is still created, unlinked, so no customer request is lost.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>fxEmail</name>
+        <dataType>String</dataType>
+        <expression>TRIM({!$Record.SuppliedEmail})</expression>
+        <description>The case email without surrounding spaces. Letter case does not matter because the lookup ignores it.</description>
+    </formulas>
+    <formulas>
+        <name>fxEmailIsBlank</name>
+        <dataType>Boolean</dataType>
+        <expression>ISBLANK(TRIM({!$Record.SuppliedEmail}))</expression>
+        <description>True when the case has no email address to match on.</description>
+    </formulas>
+    <interviewLabel>Case - Link Customer {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case - Link Customer</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_First_Match</name>
+        <label>Get First Match</label>
+        <locationX>578</locationX>
+        <locationY>503</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Was_A_Match_Found</targetReference>
+        </connector>
+        <description>Finds a Person Account with the case email. The lookup ignores letter case.</description>
+        <faultConnector>
+            <targetReference>Skip_Linking_After_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>IsPersonAccount</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>PersonEmail</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>fxEmail</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <outputReference>recFirstMatch</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>PersonContactId</queriedFields>
+        <sortField>Id</sortField>
+        <sortOrder>Asc</sortOrder>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Other_Match</name>
+        <label>Get Other Match</label>
+        <locationX>710</locationX>
+        <locationY>719</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Is_Match_Unique</targetReference>
+        </connector>
+        <description>Looks for a second Person Account with the same email, so a shared mailbox is never linked to the wrong person.</description>
+        <faultConnector>
+            <targetReference>Skip_Linking_After_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>IsPersonAccount</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>PersonEmail</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>fxEmail</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>recFirstMatch.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <outputReference>recOtherMatch</outputReference>
+        <queriedFields>Id</queriedFields>
+    </recordLookups>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_Already_Linked</targetReference>
+        </connector>
+        <filterFormula>OR(ISPICKVAL({!$Record.Origin}, &apos;Email&apos;), ISPICKVAL({!$Record.Origin}, &apos;Web&apos;))</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>100</triggerOrder>
+    <variables>
+        <name>recFirstMatch</name>
+        <dataType>SObject</dataType>
+        <description>The first Person Account found with the case email.</description>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+    <variables>
+        <name>recOtherMatch</name>
+        <dataType>SObject</dataType>
+        <description>A second Person Account with the same email, if there is one.</description>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+    <variables>
+        <name>varLinkingFailed</name>
+        <dataType>Boolean</dataType>
+        <description>Set to true when a lookup fails, so the case is saved without a customer link. Not used elsewhere.</description>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

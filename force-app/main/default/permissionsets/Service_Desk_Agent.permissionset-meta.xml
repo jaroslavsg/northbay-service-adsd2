@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Access to the AI service desk fields on cases. Assign it together with Service_Agent to service agents and the team lead. Later service desk stories add their fields here.</description>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Case.Customer_Match_Status__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Service Desk Agent</label>
+</PermissionSet>
